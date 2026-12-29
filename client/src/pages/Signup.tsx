@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { useAuthStore } from "../store/useAuthStore";
+import discordLogo from "../assets/discord-logo.png";
 
 interface FieldErrors {
   email?: string;
@@ -28,6 +29,7 @@ const Signup = () => {
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const validationTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
+  // TODO: Explore how this func works
   const clearValidationTimer = () => {
     if (validationTimerRef.current) {
       clearTimeout(validationTimerRef.current);
@@ -116,16 +118,11 @@ const Signup = () => {
       <div className="card relative z-10 w-full max-w-[480px] border border-[#1e1f22] bg-[#313338] text-[#f2f3f5] shadow-2xl">
         <div className="card-body gap-5 p-6 sm:p-8">
           <div className="flex flex-col items-center text-center">
-            <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#5865f2] text-white shadow-md">
-              <svg
-                className="h-7 w-7"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-                aria-hidden="true"
-              >
-                <path d="M19.27 5.33C17.94 4.71 16.5 4.26 15 4a.09.09 0 0 0-.07.03c-.18.33-.39.76-.53 1.09a16.09 16.09 0 0 0-4.8 0c-.14-.34-.35-.76-.54-1.09-.01-.02-.04-.03-.07-.03-1.5.26-2.93.71-4.27 1.33-.01 0-.02.01-.03.02-2.72 4.07-3.47 8.03-3.1 11.95 0 .02.01.04.03.05 1.8 1.32 3.53 2.12 5.24 2.65.03.01.06 0 .07-.02.4-.55.76-1.13 1.07-1.74.02-.04 0-.08-.04-.09-.57-.22-1.11-.48-1.64-.78-.04-.02-.04-.08-.01-.11.11-.08.22-.17.33-.25.02-.02.05-.02.07-.01 3.44 1.57 7.15 1.57 10.55 0 .02-.01.05-.01.07.01.11.09.22.17.33.26.04.03.04.09-.01.11-.52.31-1.07.56-1.64.78-.04.01-.05.06-.04.09.32.61.68 1.19 1.07 1.74.03.01.06.02.09.01 1.72-.53 3.45-1.33 5.25-2.65.02-.01.03-.03.03-.05.44-4.53-.73-8.46-3.1-11.95-.01-.01-.02-.02-.04-.02ZM8.52 14.91c-1.03 0-1.89-.95-1.89-2.12s.84-2.12 1.89-2.12c1.06 0 1.9.96 1.89 2.12 0 1.17-.84 2.12-1.89 2.12Zm6.97 0c-1.03 0-1.89-.95-1.89-2.12s.84-2.12 1.89-2.12c1.06 0 1.9.96 1.89 2.12 0 1.17-.83 2.12-1.89 2.12Z" />
-              </svg>
-            </div>
+            <img
+              src={discordLogo}
+              alt="Discord"
+              className="mb-3 h-16 w-16 object-contain"
+            />
             <h1 className="text-2xl font-bold tracking-tight text-[#f2f3f5]">
               Create an account
             </h1>

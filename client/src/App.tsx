@@ -6,6 +6,7 @@ import AuthLayout from "./components/layouts/AuthLayout";
 // pages
 import Home from "./pages/Home";
 import Signup from "./pages/Signup";
+import Login from "./pages/Login";
 
 const App = () => {
   const routes = createBrowserRouter([
@@ -26,6 +27,10 @@ const App = () => {
         {
           path: "signup",
           element: <Signup />
+        },
+        {
+          path: "login",
+          element: <Login />
         }
       ],
     }

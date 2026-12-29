@@ -1,45 +1,30 @@
-import axios from "axios";
 import toast from "react-hot-toast";
 import { create } from "zustand";
-import { signupApi, type SignupPayload } from "../api/auth.api";
+import {
+  loginApi,
+  signupApi,
+  type LoginPayload,
+  type SignupPayload,
+} from "../api/auth.api";
+import { extractErrorMessage } from "../utils/extractErrorMessage";
 
 interface AuthState {
+  accessToken: string | null;
   isSigningUp: boolean;
+  isLoggingIn: boolean;
   signupSuccessMessage: string | null;
   signupEmail: string | null;
   error: string | null;
   signup: (payload: SignupPayload) => Promise<boolean>;
+  login: (payload: LoginPayload) => Promise<boolean>;
   clearError: () => void;
   resetSignupState: () => void;
 }
 
-interface ApiErrorBody {
-  error?: string;
-}
-
-const extractErrorMessage = (err: unknown): string => {
-  if (axios.isAxiosError<ApiErrorBody | string>(err)) {
-    const data = err.response?.data;
-    if (typeof data === "string" && data.trim()) {
-      return data;
-    }
-    if (data && typeof data === "object" && typeof data.error === "string") {
-      return data.error;
-    }
-    if (err.message) {
-      return err.message;
-    }
-  }
-
-  if (err instanceof Error && err.message) {
-    return err.message;
-  }
-
-  return "Something went wrong. Please try again.";
-};
-
 export const useAuthStore = create<AuthState>((set) => ({
+  accessToken: null,
   isSigningUp: false,
+  isLoggingIn: false,
   signupSuccessMessage: null,
   signupEmail: null,
   error: null,
@@ -61,6 +46,28 @@ export const useAuthStore = create<AuthState>((set) => ({
       toast.error(errorMessage);
       set({
         isSigningUp: false,
+        error: errorMessage,
+      });
+      return false;
+    }
+  },
+
+  login: async (payload: LoginPayload) => {
+    set({ isLoggingIn: true, error: null });
+
+    try {
+      const data = await loginApi(payload);
+      toast.success("Logged in successfully");
+      set({
+        isLoggingIn: false,
+        accessToken: data.accessToken,
+      });
+      return true;
+    } catch (err) {
+      const errorMessage = extractErrorMessage(err);
+      toast.error(errorMessage);
+      set({
+        isLoggingIn: false,
         error: errorMessage,
       });
       return false;
