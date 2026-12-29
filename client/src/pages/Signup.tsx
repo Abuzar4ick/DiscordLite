@@ -115,7 +115,7 @@ const Signup = () => {
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(88,101,242,0.38),transparent_45%),radial-gradient(circle_at_80%_80%,rgba(71,82,196,0.32),transparent_45%)]"
       />
 
-      <div className="card relative z-10 w-full max-w-[480px] border border-[#1e1f22] bg-[#313338] text-[#f2f3f5] shadow-2xl">
+      <div className="card relative z-10 w-full max-w-120 border border-[#1e1f22] bg-[#313338] text-[#f2f3f5] shadow-2xl">
         <div className="card-body gap-5 p-6 sm:p-8">
           <div className="flex flex-col items-center text-center">
             <img
